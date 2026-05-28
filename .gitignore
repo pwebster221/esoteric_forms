@@ -1,0 +1,7 @@
+node_modules
+dist
+.astro
+apps/shell/public/forms/*/
+!apps/shell/public/forms/.gitkeep
+*.log
+.DS_Store

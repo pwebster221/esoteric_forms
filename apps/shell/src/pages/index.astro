@@ -1,0 +1,25 @@
+---
+import '@/styles/global.css';
+const username = Astro.locals.username ?? 'unknown';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Esoteric Forms</title>
+  </head>
+  <body>
+    <header class="ritual-header">
+      <a href="/" class="ritual-header__brand">Esoteric Forms</a>
+      <nav class="ritual-header__nav">
+        <span>{username}</span>
+        <a href="/api/auth/logout">Sign out</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Available forms</h1>
+      <ul>
+        <li><a href="/tarot-reading">Tarot reading</a></li>
+      </ul>
+    </main>
+  </body>
+</html>

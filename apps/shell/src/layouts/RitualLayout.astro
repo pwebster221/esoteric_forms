@@ -1,0 +1,23 @@
+---
+import '@/styles/global.css';
+interface Props { title: string; }
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Esoteric Forms</title>
+  </head>
+  <body>
+    <header class="ritual-header">
+      <a href="/" class="ritual-header__brand">Esoteric Forms</a>
+      <nav class="ritual-header__nav">
+        <span>{Astro.locals.username ?? ''}</span>
+        <a href="/api/auth/logout">Sign out</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>

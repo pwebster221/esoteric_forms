@@ -1,0 +1,28 @@
+---
+import '@/styles/global.css';
+const username = Astro.locals.username ?? '';
+const email = Astro.locals.email ?? '';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tarot Reading · Esoteric Forms</title>
+    <link rel="stylesheet" href="/forms/tarot-reading/style.css" />
+  </head>
+  <body>
+    <header class="ritual-header">
+      <a href="/" class="ritual-header__brand">Esoteric Forms</a>
+      <nav class="ritual-header__nav">
+        <span>{username}</span>
+        <a href="/api/auth/logout">Sign out</a>
+      </nav>
+    </header>
+    <main>
+      <div id="tarot-reading-root"
+           data-reader-name={username}
+           data-reader-email={email}>
+      </div>
+      <script is:inline type="module" src="/forms/tarot-reading/main.js"></script>
+    </main>
+  </body>
+</html>

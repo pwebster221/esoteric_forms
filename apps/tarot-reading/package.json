@@ -1,0 +1,20 @@
+{
+  "name": "@esoteric-forms/tarot-reading",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@esoteric-forms/shared-ui": "*",
+    "preact": "^10.24.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.9.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

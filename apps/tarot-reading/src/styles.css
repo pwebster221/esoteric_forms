@@ -1,0 +1,134 @@
+.tarot-reading { padding: 1rem 0; }
+.tarot-reading h1 { margin-top: 0; }
+
+.form-section { margin-bottom: 1.75rem; }
+.form-section h2 {
+  font-size: 1.15rem;
+  color: var(--color-gold);
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.03em;
+}
+
+textarea, input[type="text"], input[type="date"], select {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  background: var(--color-bg-elev);
+  color: var(--color-fg);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 1rem;
+}
+textarea:focus, input:focus, select:focus {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 1px;
+}
+::placeholder { color: var(--color-muted); opacity: 0.7; }
+
+.reader-header {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-bg-elev);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+}
+
+.card-slot { margin-bottom: 1rem; }
+.card-slot__label {
+  display: block; font-size: 0.85rem; color: var(--color-gold);
+  margin-bottom: 0.25rem; text-transform: capitalize; letter-spacing: 0.05em;
+}
+.card-slot__free-label { margin-top: 0.35rem; }
+
+.card-grid--flat .card-slot { max-width: 480px; }
+.card-grid--two-sided {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+}
+.card-grid__column h3 {
+  font-size: 1rem; color: var(--color-gold);
+  margin: 0 0 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--color-gold-dim);
+  padding-bottom: 0.25rem;
+}
+
+.card-combobox { position: relative; }
+.card-combobox__list {
+  position: absolute; top: 100%; left: 0; right: 0;
+  background: var(--color-bg-elev);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  max-height: 240px; overflow-y: auto;
+  margin: 0; padding: 0; list-style: none; z-index: 10;
+}
+.card-combobox__list li {
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  display: flex; justify-content: space-between; gap: 0.5rem;
+  color: var(--color-fg);
+  border-bottom: 1px solid var(--color-gold-dim);
+}
+.card-combobox__list li:last-child { border-bottom: none; }
+.card-combobox__list li.is-active { background: var(--color-bg-deep); }
+.card-combobox__name { color: var(--color-fg); }
+.card-combobox__meta { color: var(--color-muted); font-size: 0.85rem; text-transform: capitalize; }
+
+.error { color: var(--color-error); }
+.muted { color: var(--color-muted); font-weight: normal; font-size: 0.85em; }
+
+.interpretation-block { margin-bottom: 0.75rem; }
+.interpretation-block label {
+  display: block; font-size: 0.85rem; color: var(--color-gold);
+  margin-bottom: 0.25rem; letter-spacing: 0.05em;
+}
+
+button.primary {
+  background: var(--color-gold);
+  color: var(--color-bg);
+  border: none;
+  padding: 0.75rem 1.75rem;
+  font-family: var(--font-display), serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+button.primary:hover:not(:disabled) {
+  background: var(--color-fg);
+}
+button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.confirmation {
+  background: var(--color-bg-elev);
+  border: 1px solid var(--color-gold);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+}
+.confirmation h2 { color: var(--color-gold); margin-top: 0; }
+.confirmation code {
+  background: var(--color-bg-deep);
+  color: var(--color-fg);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+a.primary {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+}
+.primary--outline {
+  background: transparent;
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold);
+}
+.primary--outline:hover:not(:disabled) {
+  background: var(--color-gold);
+  color: var(--color-bg);
+}

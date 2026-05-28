@@ -1,0 +1,17 @@
+:root {
+  --color-bg:        #2a0d4e;   /* deep purple page background */
+  --color-bg-elev:   #3d1d63;   /* slightly lighter — inputs, cards, dropdowns */
+  --color-bg-deep:   #1f0937;   /* slightly darker — code blocks, inset wells */
+  --color-fg:        #fffae3;   /* cream — primary text */
+  --color-gold:      #deb564;   /* warm gold — headers, links, titles, borders */
+  --color-gold-dim:  #8a6f3e;   /* subdued gold — muted accents */
+  --color-accent:    #b591e8;   /* light purple — secondary accents */
+  --color-muted:     #c8b3d6;   /* muted lavender — supplementary text */
+  --color-error:     #e89595;   /* soft coral on dark — errors */
+
+  --font-display:    "Cinzel", serif;
+  --font-body:       "Cormorant Garamond", serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}

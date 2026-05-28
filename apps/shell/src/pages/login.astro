@@ -1,0 +1,55 @@
+---
+import RitualLayout from '@/layouts/RitualLayout.astro';
+
+if (Astro.locals.userId) {
+  return Astro.redirect('/');
+}
+
+const error = Astro.url.searchParams.get('error');
+const redirectTo = Astro.url.searchParams.get('redirect') ?? '/';
+---
+
+<RitualLayout title="Signing In — Paths of Reverence">
+  <div class="auth-gateway">
+    {error ? (
+      <div class="auth-error">
+        <p>Sign-in was not completed.</p>
+        <p class="error-detail">{error.replace(/_/g, ' ')}</p>
+        <a href={`/api/auth/login?redirect=${encodeURIComponent(redirectTo)}`} class="btn btn-primary">
+          Try Again
+        </a>
+      </div>
+    ) : (
+      <div class="auth-redirect">
+        <p>Redirecting to sign in…</p>
+        <meta http-equiv="refresh" content={`0; url=/api/auth/login?redirect=${encodeURIComponent(redirectTo)}`} />
+      </div>
+    )}
+  </div>
+</RitualLayout>
+
+<style>
+  .auth-gateway {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+  }
+  .auth-error { max-width: 400px; }
+  .error-detail {
+    color: var(--color-muted);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--color-gold);
+    color: var(--color-bg);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display), serif;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--color-fg); }
+</style>

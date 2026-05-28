@@ -1,0 +1,65 @@
+import type { SpreadSlug, FormCardSlot } from './types';
+
+export interface SpreadDef {
+  slug: SpreadSlug;
+  label: string;
+  slots: FormCardSlot[];
+  interpretationKeys: string[];
+}
+
+export const SPREADS: Record<SpreadSlug, SpreadDef> = {
+  single_card: {
+    slug: 'single_card',
+    label: 'Single Card',
+    slots: [
+      { order: 1, position: null, side: null, card: null, label: null, hasLabelInput: false },
+    ],
+    interpretationKeys: ['main'],
+  },
+
+  three_card: {
+    slug: 'three_card',
+    label: 'Three Card Spread',
+    slots: [
+      { order: 1, position: null, side: null, card: null, label: null, hasLabelInput: true },
+      { order: 2, position: null, side: null, card: null, label: null, hasLabelInput: true },
+      { order: 3, position: null, side: null, card: null, label: null, hasLabelInput: true },
+    ],
+    interpretationKeys: ['main'],
+  },
+
+  five_card_ruler_domains: {
+    slug: 'five_card_ruler_domains',
+    label: 'Five Card — Ruler & Domains',
+    slots: [
+      { order: 1, position: 'ruler', side: null, card: null, label: null, hasLabelInput: false },
+      { order: 2, position: 'fire',  side: null, card: null, label: null, hasLabelInput: false },
+      { order: 3, position: 'water', side: null, card: null, label: null, hasLabelInput: false },
+      { order: 4, position: 'air',   side: null, card: null, label: null, hasLabelInput: false },
+      { order: 5, position: 'earth', side: null, card: null, label: null, hasLabelInput: false },
+    ],
+    interpretationKeys: ['main'],
+  },
+
+  ten_card_inner_outer: {
+    slug: 'ten_card_inner_outer',
+    label: 'Ten Card — Inner / Outer Ruler & Domains',
+    slots: [
+      { order: 1,  position: 'ruler', side: 'external', card: null, label: null, hasLabelInput: false },
+      { order: 2,  position: 'fire',  side: 'external', card: null, label: null, hasLabelInput: false },
+      { order: 3,  position: 'water', side: 'external', card: null, label: null, hasLabelInput: false },
+      { order: 4,  position: 'air',   side: 'external', card: null, label: null, hasLabelInput: false },
+      { order: 5,  position: 'earth', side: 'external', card: null, label: null, hasLabelInput: false },
+      { order: 6,  position: 'soul',  side: 'internal', card: null, label: null, hasLabelInput: false },
+      { order: 7,  position: 'heart', side: 'internal', card: null, label: null, hasLabelInput: false },
+      { order: 8,  position: 'head',  side: 'internal', card: null, label: null, hasLabelInput: false },
+      { order: 9,  position: 'gut',   side: 'internal', card: null, label: null, hasLabelInput: false },
+      { order: 10, position: 'ruler', side: 'internal', card: null, label: null, hasLabelInput: false },
+    ],
+    interpretationKeys: ['external', 'internal', 'combined'],
+  },
+};
+
+export function emptySlotsFor(slug: SpreadSlug): FormCardSlot[] {
+  return SPREADS[slug].slots.map((s) => ({ ...s }));
+}
