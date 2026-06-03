@@ -20,6 +20,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   // Server-trusted identity — overwrite whatever the browser sent.
   body.reader = locals.username ?? body.reader ?? '';
   body.record_email = locals.email;
+  body.record_sub = locals.userId;
 
   const result = await postNativeReading(body as NativeReadingBody);
 

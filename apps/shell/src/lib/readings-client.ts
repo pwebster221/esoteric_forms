@@ -31,6 +31,7 @@ export interface NativeReadingBody {
   spread_type: 'single_card' | 'three_card' | 'five_card_ruler_domains' | 'ten_card_inner_outer';
   reader: string;
   record_email: string;
+  record_sub?: string;
   reading_date: string;
   question: string;
   notes?: string | null;
