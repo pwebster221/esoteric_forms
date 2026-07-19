@@ -63,3 +63,23 @@ export const SPREADS: Record<SpreadSlug, SpreadDef> = {
 export function emptySlotsFor(slug: SpreadSlug): FormCardSlot[] {
   return SPREADS[slug].slots.map((s) => ({ ...s }));
 }
+
+export function emptySlotsForDef(def: SpreadDef): FormCardSlot[] {
+  return def.slots.map((s) => ({ ...s }));
+}
+
+/** Fetch the shared spread definitions from the dashboard-backed API. Falls
+ *  back to the built-in SPREADS on any error so the form always renders. */
+export async function fetchSpreadDefs(): Promise<Record<string, SpreadDef>> {
+  try {
+    const res = await fetch('/api/spreads');
+    if (!res.ok) return SPREADS;
+    const data = (await res.json()) as { spreads: SpreadDef[] };
+    if (!Array.isArray(data.spreads) || data.spreads.length === 0) return SPREADS;
+    const map: Record<string, SpreadDef> = {};
+    for (const s of data.spreads) map[s.slug] = s;
+    return map;
+  } catch {
+    return SPREADS;
+  }
+}

@@ -1,20 +1,20 @@
-import { SPREADS } from '../lib/spreads';
-import type { SpreadSlug } from '../lib/types';
+import type { SpreadDef } from '../lib/spreads';
 
 interface SpreadSelectorProps {
-  value: SpreadSlug;
-  onChange: (next: SpreadSlug) => void;
+  value: string;
+  onChange: (next: string) => void;
+  spreads: SpreadDef[];
 }
 
-export function SpreadSelector({ value, onChange }: SpreadSelectorProps) {
+export function SpreadSelector({ value, onChange, spreads }: SpreadSelectorProps) {
   return (
     <section class="form-section">
       <h2>Spread</h2>
       <select
         value={value}
-        onChange={(e) => onChange((e.target as HTMLSelectElement).value as SpreadSlug)}
+        onChange={(e) => onChange((e.target as HTMLSelectElement).value)}
       >
-        {Object.values(SPREADS).map((s) => (
+        {spreads.map((s) => (
           <option key={s.slug} value={s.slug}>{s.label}</option>
         ))}
       </select>

@@ -6,7 +6,7 @@ import { InterpretationFields } from './components/InterpretationFields';
 import { Notes } from './components/Notes';
 import { SubmitButton } from './components/SubmitButton';
 import { Confirmation } from './components/Confirmation';
-import { emptySlotsFor, SPREADS } from './lib/spreads';
+import { emptySlotsFor, emptySlotsForDef, fetchSpreadDefs, SPREADS, type SpreadDef } from './lib/spreads';
 import { fetchCards, submitReading } from './lib/api';
 import type { FormState, SpreadSlug, CardItem } from './lib/types';
 
@@ -28,13 +28,14 @@ function initialState(name: string, email: string): FormState {
   };
 }
 
-function isComplete(state: FormState): boolean {
+function isComplete(state: FormState, def: SpreadDef | undefined): boolean {
+  if (!def) return false;
   if (!state.reader.trim() || !state.recordEmail.trim()) return false;
   if (!state.question.trim()) return false;
-  const expected = SPREADS[state.spreadType].slots.length;
+  const expected = def.slots.length;
   const filled = state.cardSlots.filter((s) => s.card).length;
   if (filled !== expected) return false;
-  for (const key of SPREADS[state.spreadType].interpretationKeys) {
+  for (const key of def.interpretationKeys) {
     if (!(state.interpretations[key] ?? '').trim()) return false;
   }
   return true;
@@ -42,6 +43,7 @@ function isComplete(state: FormState): boolean {
 
 export function App({ readerName, readerEmail }: AppProps) {
   const [state, setState] = useState<FormState>(() => initialState(readerName, readerEmail));
+  const [spreadDefs, setSpreadDefs] = useState<Record<string, SpreadDef>>(SPREADS);
   const [cards, setCards] = useState<CardItem[]>([]);
   const [cardsError, setCardsError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -52,14 +54,20 @@ export function App({ readerName, readerEmail }: AppProps) {
     fetchCards().then(setCards).catch((e) => setCardsError(String(e)));
   }, []);
 
+  useEffect(() => {
+    fetchSpreadDefs().then(setSpreadDefs).catch(() => {});
+  }, []);
+
+  const currentDef = spreadDefs[state.spreadType] ?? SPREADS[state.spreadType];
+
   function onSpreadChange(next: SpreadSlug) {
     setState((s) => ({
       ...s,
       spreadType: next,
-      cardSlots: emptySlotsFor(next),
-      interpretations: next === 'ten_card_inner_outer'
-        ? { external: '', internal: '', combined: '' }
-        : { main: '' },
+      cardSlots: emptySlotsForDef(spreadDefs[next] ?? SPREADS[next]),
+      interpretations: Object.fromEntries(
+        (spreadDefs[next] ?? SPREADS[next]).interpretationKeys.map((k) => [k, '']),
+      ),
     }));
   }
 
@@ -124,7 +132,7 @@ export function App({ readerName, readerEmail }: AppProps) {
                   onInput={(e) => setState((s) => ({ ...s, question: (e.target as HTMLTextAreaElement).value }))} />
       </section>
 
-      <SpreadSelector value={state.spreadType} onChange={onSpreadChange} />
+      <SpreadSelector value={state.spreadType} onChange={onSpreadChange} spreads={Object.values(spreadDefs)} />
 
       <section class="form-section">
         <h2>Cards</h2>
@@ -141,7 +149,7 @@ export function App({ readerName, readerEmail }: AppProps) {
       </section>
 
       <InterpretationFields
-        spreadType={state.spreadType}
+        interpretationKeys={currentDef?.interpretationKeys ?? ['main']}
         values={state.interpretations}
         onChange={onInterpretationChange}
       />
@@ -149,7 +157,7 @@ export function App({ readerName, readerEmail }: AppProps) {
       <Notes value={state.notes} onChange={(v) => setState((s) => ({ ...s, notes: v }))} />
 
       <SubmitButton
-        disabled={!isComplete(state) || cards.length === 0}
+        disabled={!isComplete(state, currentDef) || cards.length === 0}
         submitting={submitting}
         onClick={onSubmit}
         error={submitError}

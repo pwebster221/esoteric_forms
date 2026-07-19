@@ -1,8 +1,4 @@
-export type SpreadSlug =
-  | 'single_card'
-  | 'three_card'
-  | 'five_card_ruler_domains'
-  | 'ten_card_inner_outer';
+export type SpreadSlug = string;
 
 export type Side = 'external' | 'internal';
 
