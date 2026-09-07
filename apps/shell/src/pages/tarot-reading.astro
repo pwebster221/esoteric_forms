@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import { TAROT_READING_V } from '@/lib/asset-version';
 const username = Astro.locals.username ?? '';
 const email = Astro.locals.email ?? '';
 ---
@@ -7,7 +8,7 @@ const email = Astro.locals.email ?? '';
   <head>
     <meta charset="utf-8" />
     <title>Tarot Reading · Esoteric Forms</title>
-    <link rel="stylesheet" href="/forms/tarot-reading/style.css" />
+    <link rel="stylesheet" href={`/forms/tarot-reading/style.css?v=${TAROT_READING_V}`} />
   </head>
   <body>
     <header class="ritual-header">
@@ -22,7 +23,7 @@ const email = Astro.locals.email ?? '';
            data-reader-name={username}
            data-reader-email={email}>
       </div>
-      <script is:inline type="module" src="/forms/tarot-reading/main.js"></script>
+      <script is:inline type="module" src={`/forms/tarot-reading/main.js?v=${TAROT_READING_V}`}></script>
     </main>
   </body>
 </html>

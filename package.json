@@ -7,7 +7,7 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build --if-present -w packages/shared-ui && npm run build -w apps/tarot-reading && npm run build -w apps/shell",
     "dev": "npm run dev --workspace=apps/shell",
     "test": "npm run test --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present"
