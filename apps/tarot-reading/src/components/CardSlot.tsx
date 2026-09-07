@@ -16,13 +16,22 @@ function positionLabel(slot: FormCardSlot): string {
 }
 
 export function CardSlot({ slot, cards, onCardChange, onLabelChange }: CardSlotProps) {
+  const locked = slot.locked === true;
   return (
-    <div class="card-slot">
-      <label class="card-slot__label">{positionLabel(slot)}</label>
+    <div class={locked ? 'card-slot card-slot--locked' : 'card-slot'} data-locked={locked ? 'true' : undefined}>
+      <label class="card-slot__label">
+        {positionLabel(slot)}
+        {locked && (
+          <span class="card-slot__lock" title="An interpretation has been saved for this card in this position. It cannot be changed.">
+            interpreted · locked
+          </span>
+        )}
+      </label>
       <CardCombobox
         value={slot.card}
         onChange={(name) => onCardChange(slot.order, name)}
         cards={cards}
+        disabled={locked}
       />
       {slot.hasLabelInput && (
         <input
@@ -30,6 +39,7 @@ export function CardSlot({ slot, cards, onCardChange, onLabelChange }: CardSlotP
           type="text"
           placeholder="Position label (optional)"
           value={slot.label ?? ''}
+          disabled={locked}
           onInput={(e) => onLabelChange(slot.order, (e.target as HTMLInputElement).value)}
         />
       )}

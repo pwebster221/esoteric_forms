@@ -28,7 +28,7 @@ export async function fetchCards(): Promise<CardsResponse> {
 }
 
 export interface NativeReadingBody {
-  spread_type: 'single_card' | 'three_card' | 'five_card_ruler_domains' | 'ten_card_inner_outer';
+  spread_type: string; // open set — spreads are :Spread nodes managed in Arcanum
   reader: string;
   record_email: string;
   record_sub?: string;
@@ -67,4 +67,71 @@ export async function postNativeReading(
   }
   const detail = await res.json().catch(() => ({ raw: 'unparseable' }));
   return { ok: false, status: res.status, detail };
+}
+
+// ── Reading detail + cards-only edit (PUT /readings/{id}/cards) ─────────────
+// The webhook stamps `locked` on each card slot when a saved Arcanum
+// interpretation exists for that card-in-position; locked slots may not change.
+
+export interface ReadingDetailCard {
+  order: number;
+  position: string | null;
+  side: 'external' | 'internal' | null;
+  label: string | null;
+  locked: boolean;
+  lock_key: string;
+  card: { name: string; arcana: string | null; suit: string | null };
+}
+
+export interface ReadingDetail {
+  id: string;
+  spread_type: string;
+  reader: string;
+  record_email: string | null;
+  reading_date: string;
+  submitted_at: string;
+  question: string | null;
+  notes: string | null;
+  interpretations: Record<string, string | null>;
+  cards: ReadingDetailCard[];
+  locked_count: number;
+  oracle_saved: boolean;
+  oracle_stale: boolean;
+}
+
+export type UpstreamResult<T> = { ok: true; data: T } | { ok: false; status: number; detail: unknown };
+
+async function upstream<T>(res: Response): Promise<UpstreamResult<T>> {
+  if (res.ok) return { ok: true, data: (await res.json()) as T };
+  const detail = await res.json().catch(() => ({ raw: 'unparseable' }));
+  return { ok: false, status: res.status, detail };
+}
+
+/** Owner-scoped read: the webhook 404s readings `userSub` does not own
+ *  (admins listed in the webhook's READINGS_ADMIN_SUBS also see ownerless ones). */
+export async function getReading(id: string, userSub: string): Promise<UpstreamResult<ReadingDetail>> {
+  const url = `${BASE}/readings/${encodeURIComponent(id)}?user_sub=${encodeURIComponent(userSub)}`;
+  const res = await fetch(url, { headers: { 'Authorization': `Bearer ${TOKEN}` } });
+  return upstream<ReadingDetail>(res);
+}
+
+export interface CardsUpdateResult {
+  id: string;
+  changed: boolean;
+  cards_linked: number;
+  cards_unmatched: string[];
+  oracle_invalidated: number;
+}
+
+export async function putReadingCards(
+  id: string,
+  cards: NativeReadingBody['cards'],
+  userSub: string,
+): Promise<UpstreamResult<CardsUpdateResult>> {
+  const res = await fetch(`${BASE}/readings/${encodeURIComponent(id)}/cards`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${TOKEN}` },
+    body: JSON.stringify({ cards, user_sub: userSub }),
+  });
+  return upstream<CardsUpdateResult>(res);
 }

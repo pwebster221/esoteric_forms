@@ -1,4 +1,4 @@
-import type { SpreadSlug, FormCardSlot } from './types';
+import type { SpreadSlug, FormCardSlot, ReadingDetail } from './types';
 
 export interface SpreadDef {
   slug: SpreadSlug;
@@ -82,4 +82,40 @@ export async function fetchSpreadDefs(): Promise<Record<string, SpreadDef>> {
   } catch {
     return SPREADS;
   }
+}
+
+/** Slots for editing an existing reading. Uses the spread definition's slot
+ *  layout when it matches the reading's card count (so labels/positions render
+ *  as the intake form does), otherwise derives slots from the reading's own
+ *  DREW rows — legacy readings may predate their :Spread definition. Locked
+ *  slots (saved interpretation exists) come straight from the webhook. */
+export function slotsForReading(reading: ReadingDetail, def: SpreadDef | undefined): FormCardSlot[] {
+  const byOrder = new Map(reading.cards.map((c) => [c.order, c]));
+  const usable = def && def.slots.length === reading.cards.length
+    && def.slots.every((s) => byOrder.has(s.order));
+  if (usable) {
+    return def!.slots.map((s) => {
+      const c = byOrder.get(s.order)!;
+      return {
+        ...s,
+        card: c.card.name,
+        label: c.label ?? s.label,
+        // The reading's stored position/side are what the lock key was built from.
+        position: c.position ?? s.position,
+        side: c.side ?? s.side,
+        locked: c.locked,
+      };
+    });
+  }
+  return [...reading.cards]
+    .sort((a, b) => a.order - b.order)
+    .map((c) => ({
+      order: c.order,
+      position: c.position,
+      side: c.side,
+      card: c.card.name,
+      label: c.label,
+      hasLabelInput: !c.position,
+      locked: c.locked,
+    }));
 }

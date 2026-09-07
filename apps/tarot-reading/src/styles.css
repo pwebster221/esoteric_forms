@@ -39,6 +39,23 @@ textarea:focus, input:focus, select:focus {
   margin-bottom: 0.25rem; text-transform: capitalize; letter-spacing: 0.05em;
 }
 .card-slot__free-label { margin-top: 0.35rem; }
+.card-slot--locked { opacity: 0.85; }
+.card-slot--locked input { cursor: not-allowed; }
+.card-slot__lock {
+  display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.45rem;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--color-bg-deep); background: var(--color-gold);
+  border-radius: 999px; vertical-align: middle;
+}
+.edit-context {
+  background: var(--color-bg-elev); border: 1px solid var(--color-gold-dim);
+  border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 1.5rem;
+}
+.edit-context dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 0; }
+.edit-context dt { color: var(--color-gold); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.edit-context dd { margin: 0; }
+.edit-context__hint { margin: 0.75rem 0 0; font-size: 0.9rem; opacity: 0.85; }
+.confirmation__note { font-size: 0.9rem; opacity: 0.9; }
 
 .card-grid--flat .card-slot { max-width: 480px; }
 .card-grid--two-sided {
