@@ -135,3 +135,38 @@ export async function putReadingCards(
   });
   return upstream<CardsUpdateResult>(res);
 }
+
+// ── Reading list (GET /readings?user_sub=…) ──────────────────────────────────
+
+export interface ReadingListCard {
+  order: number;
+  position: string | null;
+  side: string | null;
+  label: string | null;
+  name: string;
+}
+
+export interface ReadingListItem {
+  id: string;
+  spread_type: string;
+  reader: string;
+  reading_date: string;
+  submitted_at: string;
+  question_summary: string | null;
+  card_count: number;
+  cards: ReadingListCard[];
+}
+
+export interface ReadingListResponse {
+  items: ReadingListItem[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+/** Owner-scoped list, newest first. Admin subs also receive ownerless readings. */
+export async function listReadings(userSub: string, limit = 200): Promise<UpstreamResult<ReadingListResponse>> {
+  const url = `${BASE}/readings?user_sub=${encodeURIComponent(userSub)}&limit=${limit}&sort=submitted_desc`;
+  const res = await fetch(url, { headers: { 'Authorization': `Bearer ${TOKEN}` } });
+  return upstream<ReadingListResponse>(res);
+}

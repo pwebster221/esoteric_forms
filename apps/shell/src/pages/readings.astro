@@ -1,0 +1,56 @@
+---
+import RitualLayout from '@/layouts/RitualLayout.astro';
+import { listReadings } from '@/lib/readings-client';
+import { fetchSpreadDefs } from '@/lib/spreads-store';
+
+// Server-rendered: the sub comes from the validated session, never the browser.
+const userId = Astro.locals.userId ?? '';
+const result = userId ? await listReadings(userId) : null;
+const items = result?.ok ? result.data.items : [];
+const error = result && !result.ok ? `Could not load readings (status ${result.status}).` : null;
+
+let spreadLabels: Record<string, string> = {};
+try {
+  for (const s of await fetchSpreadDefs()) spreadLabels[s.slug] = s.label;
+} catch { /* labels are cosmetic; fall back to the slug */ }
+
+function cardsLine(cards: { name: string; position: string | null; side: string | null; label: string | null }[]): string {
+  return cards.map((c) => {
+    const pos = c.label || c.position;
+    const where = pos ? `${pos}${c.side ? ` (${c.side})` : ''}: ` : '';
+    return `${where}${c.name}`;
+  }).join(' · ');
+}
+---
+<RitualLayout title="Readings">
+  <h1>Your readings</h1>
+  <p class="readings__intro">
+    Newest first. <strong>Edit cards</strong> opens the reading in the tarot form; cards that already have a
+    saved interpretation in Arcanum are locked there.
+  </p>
+  {error && <p class="error">{error}</p>}
+  {!error && items.length === 0 && <p>No readings yet. <a href="/tarot-reading">Record one</a>.</p>}
+  {items.length > 0 && (
+    <div class="readings__table-wrap">
+      <table class="readings">
+        <thead>
+          <tr><th>Date</th><th>Spread</th><th>Question</th><th>Cards</th><th></th></tr>
+        </thead>
+        <tbody>
+          {items.map((r) => (
+            <tr>
+              <td class="readings__date">{r.reading_date}</td>
+              <td>{spreadLabels[r.spread_type] ?? r.spread_type}</td>
+              <td class="readings__question">{r.question_summary || '—'}</td>
+              <td class="readings__cards">{cardsLine(r.cards)}</td>
+              <td class="readings__actions">
+                <a class="primary" href={`/tarot-reading?edit=${encodeURIComponent(r.id)}`}>Edit cards</a>
+                <a class="readings__arcanum" href="https://readings.pathsofreverence.com" target="_blank" rel="noopener">Arcanum</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</RitualLayout>
